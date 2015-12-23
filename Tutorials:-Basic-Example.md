@@ -10,7 +10,7 @@ dorito.Events.DoritoInitialized.add(function() {
     MyMod.myVar = 256;
     MyMod.hello = "world";
 });
-dorito.Events.CrossCodeLoaded.add(function() {
+dorito.Events.GameLoaded.add(function() {
     console.log("Test mod works!");
     console.log("myVar is " + MyMod.myVar);
     console.log("Hello " + MyMod.hello + "!");
@@ -38,7 +38,7 @@ Another, **even better**(but more advanced) way is to enclose everything in an i
         MyMod.myVar = 256;
         MyMod.hello = "world";
     });
-    dorito.Events.CrossCodeLoaded.add(function() {
+    dorito.Events.GameLoaded.add(function() {
         console.log("Test mod works!");
         console.log("myVar is " + MyMod.myVar);
         console.log("Hello " + MyMod.hello + "!");
@@ -54,17 +54,17 @@ dorito.Events.DoritoInitialized.add(function() {
     MyMod.myVar = 256;
     MyMod.hello = "World";
 });
-dorito.Events.CrossCodeLoaded.add(function() {
+dorito.Events.GameLoaded.add(function() {
     console.log("Test mod works!");
     console.log("myVar is " + MyMod.myVar);
     console.log("Hello " + MyMod.hello + "!");
 });
 ```
-Obviously, we'll want to both Dorito and our game(in this case CrossCode) to load before we do anything(executing code before they load will probably lead to really weird bugs in your side). For this purpose, Dorito provides some events that you can hook into:
+Obviously, we'll want to both Dorito and our game to load before we do anything(executing code before they load will probably lead to really weird bugs in your side). For this purpose, Dorito provides some events that you can hook into:
 * DoritoInitialized: called when all mods have been injected. Use this to initialize your variables and stuff.
-* CrossCodeLoaded: the game is ready to launch **AND** the DoritoInitialized event has been fired. Now you can execute code!
+* GameLoaded: the game is ready to launch **AND** the DoritoInitialized event has been fired. Now you can execute code!
 
-The strict execution order of both events allows us to init our variables in DoritoInitialized and to access them in CrossCodeLoaded.
+The strict execution order of both events allows us to init our variables in DoritoInitialized and to access them in GameLoaded.
 
 ## Result
 This code's console output will be:
